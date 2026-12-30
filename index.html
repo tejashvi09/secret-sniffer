@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Sniffer — catch leaked keys before you commit</title>
+<meta name="description" content="Paste code or a git diff to find leaked API keys, tokens and private keys — with an entropy score for each. Runs entirely in your browser; nothing is uploaded.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>Secret&nbsp;<span>Sniffer</span></h1>
+    </div>
+    <p class="tag">Paste code or a diff. Catch the keys you didn't mean to commit.</p>
+    <p class="privacy"><span class="dot" aria-hidden="true"></span>Runs entirely in your browser. Nothing you paste is uploaded — which is rather the point for a secret scanner.</p>
+  </header>
+
+  <section class="about">
+    <h2>What is this?</h2>
+    <p>Secrets leak the same boring way every time: an API key gets hard-coded "just for a second," then rides along into a commit and out to a repo that never forgets. Secret Sniffer reads code or a <code>git diff</code> and flags the things that look like live credentials — AWS keys, GitHub and Slack tokens, Stripe keys, private keys, passwords in URLs — plus anything random enough to be a secret, measured by its <strong>entropy</strong>. Every match is <strong>redacted</strong>, because a scanner that reprinted your keys would just leak them somewhere new.</p>
+  </section>
+
+  <section class="input-card">
+    <div class="label-row">
+      <label for="src">Code or git diff</label>
+      <span id="mode" class="mode">text</span>
+    </div>
+    <div class="ta-wrap">
+      <textarea id="src" spellcheck="false" autocomplete="off" placeholder="Paste a file, a snippet, or the output of `git diff`…"></textarea>
+      <span class="sweep" aria-hidden="true"></span>
+    </div>
+    <div class="samples">
+      <span>Try one:</span>
+      <button type="button" data-sample="aws">hard-coded keys</button>
+      <button type="button" data-sample="diff">a git diff</button>
+      <button type="button" data-sample="clean">clean code</button>
+      <button type="button" class="ghost" id="clear">clear</button>
+    </div>
+    <details class="howto">
+      <summary>Use it on your own repo, before every commit<span class="chev" aria-hidden="true"></span></summary>
+      <div class="howto-body">
+        <p>The same engine runs on the command line and as a git hook:</p>
+        <pre class="snip"><code>npx secret-sniffer scan src/**         # scan files
+git diff | npx secret-sniffer -        # scan a diff
+npx secret-sniffer --install-hook      # block commits that leak a secret</code></pre>
+        <p class="howto-note">The hook scans only your <em>staged</em> changes and fails the commit if it finds a secret — so a key never reaches history in the first place. Override a single commit with <code>git commit --no-verify</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="results" hidden>
+    <div class="summary" id="summary"></div>
+    <div id="findings" class="findings"></div>
+  </section>
+
+  <footer class="foot">
+    <p>Build #003 of <a href="https://tejashvitiwari.com/builds/">100 Builds</a> · <a href="https://github.com/tejashvi09/secret-sniffer">source on GitHub</a></p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

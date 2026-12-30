@@ -1,0 +1,63 @@
+{
+  "name": "secret-sniffer",
+  "version": "1.0.0",
+  "description": "Find leaked secrets — API keys, tokens and private keys — in code and git diffs. Runs in the browser, on the command line, and as a pre-commit hook.",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "bin": {
+    "secret-sniffer": "dist/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "dist/cli.js",
+    "dist/cli.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:web": "tsc -p tsconfig.web.json",
+    "test": "tsc && node --test dist/test/entropy.test.js dist/test/scan.test.js dist/test/diff.test.js",
+    "check": "tsc && node dist/cli.js",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tejashvi09/secret-sniffer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tejashvi09/secret-sniffer/issues"
+  },
+  "keywords": [
+    "secrets",
+    "secret-scanning",
+    "security",
+    "security-audit",
+    "credentials",
+    "api-keys",
+    "entropy",
+    "pre-commit",
+    "git-hook",
+    "leak-detection",
+    "cli",
+    "100-builds"
+  ],
+  "author": "Tejashvi Tiwari",
+  "homepage": "https://tejashvi09.github.io/secret-sniffer/",
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.6.0"
+  }
+}

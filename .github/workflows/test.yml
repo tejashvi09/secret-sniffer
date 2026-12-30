@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+      - name: CLI smoke test
+        run: |
+          # Clean input must exit 0 (set -e fails the step otherwise).
+          echo 'const answer = 42;' | node dist/cli.js -
+          # A leaked key must exit non-zero; use an if so pipefail/set -e don't abort first.
+          if echo 'aws_key = "AKIAIOSFODNN7EXAMPLE"' | node dist/cli.js - --json > /dev/null; then
+            echo "expected a non-zero exit when a secret is present"; exit 1
+          fi
